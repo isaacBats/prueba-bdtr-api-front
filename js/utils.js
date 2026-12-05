@@ -212,9 +212,15 @@ export function initSearchableSelect(wrap, options) {
   });
 
   input.addEventListener('input', () => {
+    const hadValue = currentValue !== '';
     currentValue = '';
+    currentLabel = '';
     wrap.dataset.value = '';
     wrap.classList.remove('has-value');
+    /* Escribir descarta la selección previa: avisa a quien escucha ss:change */
+    if (hadValue) {
+      wrap.dispatchEvent(new CustomEvent('ss:change', { detail: { value: '', label: '' }, bubbles: true }));
+    }
     renderOptions(input.value);
     dropdown.style.display = '';
   });
